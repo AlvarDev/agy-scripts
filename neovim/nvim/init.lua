@@ -71,10 +71,6 @@ vim.api.nvim_set_hl(0, 'Statement',             { fg = '#c792ea' }) -- Soft Purp
 vim.api.nvim_set_hl(0, 'Type',                  { fg = '#89ddff' }) -- Cyan types & classes
 vim.api.nvim_set_hl(0, 'Special',               { fg = '#ff5370' })
 
--- Easy window navigation (jump between tree and code easily)
-vim.keymap.set('n', '<C-h>', '<C-w>h', { desc = 'Go to Left Window' })
-vim.keymap.set('n', '<C-l>', '<C-w>l', { desc = 'Go to Right Window' })
-
 -- ==========================================================================
 --  2. NATIVE FILE EXPLORER (NETRW)
 -- ==========================================================================
@@ -87,28 +83,19 @@ vim.g.netrw_altv = 1              -- Split vertically
 -- Helper function to maintain standard window proportions
 local function adjust_layout()
   local total_cols = vim.o.columns
-  local tree_width = math.max(math.floor(total_cols * 0.15), 18) -- 15% of width, min 18 columns (narrower tree)
-  local term_width = math.max(math.floor(total_cols * 0.50), 40) -- 50% of width, min 40 columns
-  
+  local tree_width = math.max(math.floor(total_cols * 0.18), 20) -- 18% of width, min 20 columns
+
   local netrw_win = nil
-  local term_win = nil
-  
   for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
     local buf = vim.api.nvim_win_get_buf(win)
-    local ft = vim.bo[buf].filetype
-    local bt = vim.bo[buf].buftype
-    if ft == 'netrw' then
+    if vim.bo[buf].filetype == 'netrw' then
       netrw_win = win
-    elseif bt == 'terminal' then
-      term_win = win
+      break
     end
   end
-  
+
   if netrw_win then
     vim.api.nvim_win_set_width(netrw_win, tree_width)
-  end
-  if term_win then
-    vim.api.nvim_win_set_width(term_win, term_width)
   end
 end
 
@@ -118,7 +105,7 @@ vim.keymap.set('n', '<leader>e', function()
   adjust_layout()
 end, { silent = true, desc = 'Toggle File Tree' })
 
--- If Neovim is opened with a directory (e.g. "nvim ."), open tree on left, editor middle, terminal far-right
+-- If Neovim is opened with a directory (e.g. "nvim ."), open tree on left and editor on right
 vim.api.nvim_create_autocmd('VimEnter', {
   callback = function()
     -- Check if the first argument passed to nvim is a directory
@@ -127,15 +114,7 @@ vim.api.nvim_create_autocmd('VimEnter', {
       vim.cmd('bwipeout')
       -- Open Netrw on the left side
       vim.cmd('Lexplore')
-      -- Move to the editor window on the right
-      vim.cmd('wincmd l')
-      -- Split the right window vertically and open a terminal on the far right
-      vim.cmd('vsplit | terminal')
-      -- Disable line numbers, relative numbers, and sign column in terminal window
-      vim.wo.number = false
-      vim.wo.relativenumber = false
-      vim.wo.signcolumn = 'no'
-      -- Force Netrw to always open selected files in Window 2 (the middle editor panel)
+      -- Force Netrw to always open selected files in Window 2 (the right editor panel)
       vim.g.netrw_chgwin = 2
       -- Apply our layout widths
       adjust_layout()
@@ -156,9 +135,7 @@ vim.api.nvim_create_autocmd('FileType', {
   callback = function()
     -- Map 'P' to open the file and immediately jump back to the tree window
     vim.keymap.set('n', 'P', '<CR><C-w>h', { buffer = true, remap = true, silent = true, desc = 'Preview file in editor' })
-    -- Override Netrw's default <C-l> mapping (refresh directory) to navigate to the right window
-    vim.keymap.set('n', '<C-l>', '<C-w>l', { buffer = true, remap = true, silent = true, desc = 'Go to Right Window' })
-    -- Force <CR> to open files in Window 2 (the middle editor panel)
+    -- Force <CR> to open files in Window 2 (the right editor panel)
     vim.keymap.set('n', '<CR>', ':let g:netrw_chgwin=2<CR><Plug>NetrwLocalBrowseCheck', { buffer = true, remap = true, silent = true, desc = 'Open file in editor panel' })
   end,
 })
@@ -243,13 +220,6 @@ vim.keymap.set('n', '<leader>gl', function() open_git_modal('Git Log',    { 'git
 -- ==========================================================================
 --  5. INTEGRATED TERMINAL HELPERS
 -- ==========================================================================
--- Easy way to exit terminal insert mode with Esc
-vim.keymap.set('t', '<Esc>', [[<C-\><C-n>]], { desc = 'Exit terminal mode' })
-
--- Easy window navigation directly from terminal insert mode
-vim.keymap.set('t', '<C-h>', [[<C-\><C-n><C-w>h]], { desc = 'Go to Left Window' })
-vim.keymap.set('t', '<C-l>', [[<C-\><C-n><C-w>l]], { desc = 'Go to Right Window' })
-
 -- Automatically enter terminal insert mode when focusing a terminal buffer
 vim.api.nvim_create_autocmd({ 'BufWinEnter', 'WinEnter' }, {
   pattern = 'term://*',
@@ -418,14 +388,14 @@ local cheatsheet_lines = {
   '| :--- | :--- |',
   '| `Space + e` | Toggle file tree (Netrw) |',
   '| `P` *(in tree)* | Preview file in editor, stay in tree |',
-  '| `Ctrl + h` / `Ctrl + l` | Jump left / right window (works in terminal) |',
+  '| `Ctrl + w` `w` | Switch between file tree and editor *(native)* |',
   '| `Space + z` | Toggle full-screen Zen reading modal |',
   '| `Space + o` | Markdown heading outline *(in `.md` files)* |',
   '| `Space + m` | Quick `.md` file picker (`Enter` open · `z` open in Zen) |',
   '| `Space + g + d` / `s` / `l` | Floating Git `diff` / `status` / `log` |',
   '| `Space + ?` | Open this cheatsheet |',
   '| `:RenderMarkdown toggle` | Toggle Markdown rendering on/off |',
-  '| `Esc` | Clear search highlight / exit terminal mode |',
+  '| `Esc` / `Ctrl+\\ Ctrl+n` | Clear search highlight / exit terminal mode (native) |',
   '',
   '## Core Vim Reference',
   '',

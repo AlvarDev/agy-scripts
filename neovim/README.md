@@ -41,7 +41,7 @@ To completely remove Neovim and all of its configurations, cache, and plugins fr
 
 *   **File Tree:** Press `Space + e` to toggle the file tree panel on the left.
 *   **File Preview:** Inside the file tree, press **`P` (capital P)** to open the file under the cursor on the right side while keeping your keyboard focus inside the tree for fast scanning.
-*   **Window Navigation:** Press `Ctrl + h` to jump to the left panel (the tree), and `Ctrl + l` to jump to the right panel (the editor).
+*   **Window Navigation:** Press `Ctrl + w` then `w` (native) to switch between the file tree and the editor.
 *   **Fuzzy Searching:** Press `:find *filename*` followed by `Tab` to search for files recursively in all subdirectories.
 *   **Autocomplete:** Autocomplete dropdowns pop up automatically as you type. Use `Tab` to go down and `Shift + Tab` to go up.
 *   **Git Modals:** Press `Space + g + d` (`git diff`), `Space + g + s` (`git status`), or `Space + g + l` (`git log`) to open floating Git previews (`q`/`Esc` to close).
