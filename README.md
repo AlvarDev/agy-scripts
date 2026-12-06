@@ -11,7 +11,7 @@ A collection of helper scripts and configurations for setting up, managing, and 
     *   Includes the guide for setting up background user services and secure web tunnels.
 *   **`neovim/`**
     *   Contains the automated installer script (`setup_nvim.sh`) and the clean, native-only Neovim configuration (`init.lua`).
-    *   Pre-configured for a modern dark look (Catppuccin Mocha), custom YAML/Terraform keys, and fast terminal navigation.
+    *   Pre-configured for a modern dark look (Native Material Ocean), custom YAML/Terraform keys, in-buffer Markdown rendering, and fast terminal navigation.
 *   **`iterm2/`**
     *   Contains the native asset installer (`setup_iterm2.sh`) and configuration guide.
     *   Configures iTerm2 with the **AlvarDev** profile (Material Ocean palette, native Monaco font, and zero-dependency Zsh Git prompt).

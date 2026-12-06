@@ -44,7 +44,11 @@ To completely remove Neovim and all of its configurations, cache, and plugins fr
 *   **Window Navigation:** Press `Ctrl + h` to jump to the left panel (the tree), and `Ctrl + l` to jump to the right panel (the editor).
 *   **Fuzzy Searching:** Press `:find *filename*` followed by `Tab` to search for files recursively in all subdirectories.
 *   **Autocomplete:** Autocomplete dropdowns pop up automatically as you type. Use `Tab` to go down and `Shift + Tab` to go up.
-*   **Git Diff:** Press `Space + g + d` to open your active git diff in a terminal split tab.
+*   **Git Modals:** Press `Space + g + d` (`git diff`), `Space + g + s` (`git status`), or `Space + g + l` (`git log`) to open floating Git previews (`q`/`Esc` to close).
+*   **Markdown Outline:** Inside any `.md` file, press `Space + o` to open a floating heading outline (`j`/`k` + `Enter` to jump, `q`/`Esc` to close).
+*   **Full-Screen Zen Modal:** Press `Space + z` in any file to toggle a centered ~92% full-screen reading modal (`Space + o` works right on top of it).
+*   **Cheatsheet Modal:** Press `Space + ?` anytime to open a Markdown-rendered quick reference modal of all custom and core Vim shortcuts (`q`/`Esc` to close).
+*   **Quick `.md` File Picker:** Press `Space + m` to list all `.md` files in the current workspace (`Enter` opens in editor, `z` opens straight into Zen mode).
 *   **Auto-Reload:** Files modified externally (e.g. by Git or AI assistants) reload automatically when you focus or move the cursor.
 
 For a complete reference list of standard, native Neovim keyboard shortcuts and commands, check out the [Cheat Sheet](CHEATSHEET.md).

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# setup_nvim.sh - Automates installation & cleanup of Neovim + Native Material Ocean + Terraform config.
+# setup_nvim.sh - Automates installation & cleanup of Neovim + Native Material Ocean + Terraform + Markdown config.
 # Supports both macOS and Linux.
 
 set -e
@@ -95,7 +95,16 @@ install_neovim() {
     mkdir -p "$PACK_PLUGIN_DIR"
     git clone --depth 1 https://github.com/hashivim/vim-terraform.git "$PACK_PLUGIN_DIR/vim-terraform"
 
-    # 4. Write init.lua (Copy local file if present, otherwise download from GitHub)
+    # 4. Download render-markdown.nvim (pinned tag, minimal runtime files only)
+    print_status "Downloading render-markdown.nvim (v8.15.0, minimal)..."
+    RMD_TMP="/tmp/render-markdown-install"
+    rm -rf "$RMD_TMP" "$PACK_PLUGIN_DIR/render-markdown.nvim"
+    git clone --branch v8.15.0 --depth 1 https://github.com/MeanderingProgrammer/render-markdown.nvim.git "$RMD_TMP"
+    mkdir -p "$PACK_PLUGIN_DIR/render-markdown.nvim"
+    cp -r "$RMD_TMP/lua" "$RMD_TMP/plugin" "$RMD_TMP/LICENSE" "$PACK_PLUGIN_DIR/render-markdown.nvim/"
+    rm -rf "$RMD_TMP"
+
+    # 5. Write init.lua (Copy local file if present, otherwise download from GitHub)
     SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
     if [ -f "$SCRIPT_DIR/nvim/init.lua" ]; then
         print_status "Copying local init.lua configuration..."
